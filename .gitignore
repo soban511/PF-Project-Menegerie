@@ -1,0 +1,22 @@
+# Compiled Object files
+*.o
+*.obj
+
+# Temporary files
+*.tmp
+*.temp
+*_backup*
+backup_files/
+
+# Visual Studio files
+.vs/
+*.vcxproj
+*.vcxproj.filters
+*.sln
+
+# Debug files (keep release versions)
+*-d-2.dll
+
+# IDE specific files
+.vscode/settings.json
+.vscode/launch.json
