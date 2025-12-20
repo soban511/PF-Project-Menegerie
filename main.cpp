@@ -77,6 +77,7 @@ int main()                                                      // Main Function
 void game(RenderWindow &app)
 {
     int ts = 54;                                                // Tile Size
+    int movesLeft = 30;                                         // Moves limit for normal mode
 
     Vector2i offset(48,24);                                     // Vector Offset
 
@@ -188,6 +189,7 @@ void game(RenderWindow &app)
             
                 swapable = 1;                                   // Swap True
                 checkInput = 0;
+                movesLeft--;                                    // Decrement moves counter
             }
 
             else
@@ -369,6 +371,16 @@ void game(RenderWindow &app)
         targetText.setOutlineThickness(2);
         targetText.setPosition(510, 100);
 
+        Text movesText;
+        movesText.setFont(font);
+        movesText.setString("Moves Left: " + std::to_string(movesLeft));
+        movesText.setCharacterSize(25);
+        movesText.setFillColor(Color::Red);
+        movesText.setStyle(Text::Bold);
+        movesText.setOutlineColor(Color::Black);
+        movesText.setOutlineThickness(2);
+        movesText.setPosition(510, 130);
+
         help.setOutlineThickness(3.5);                          // Outline Thickness
 
         help.setPosition(510,380);
@@ -403,6 +415,40 @@ void game(RenderWindow &app)
 
                 shuffleBoard();
             }
+        }
+
+        // Game Over Condition - No moves left
+        if (movesLeft <= 0 && score < 300) {
+             Text gameOverText;
+             gameOverText.setFont(font);
+             gameOverText.setString("GAME OVER - No Moves Left!");
+             gameOverText.setCharacterSize(50);
+             gameOverText.setFillColor(Color::Red);
+             gameOverText.setStyle(Text::Bold);
+             gameOverText.setOutlineColor(Color::Black);
+             gameOverText.setOutlineThickness(4);
+             
+             FloatRect textRect = gameOverText.getLocalBounds();
+             gameOverText.setOrigin(textRect.left + textRect.width/2.0f, textRect.top + textRect.height/2.0f);
+             gameOverText.setPosition(BASE_WIDTH/2.0f, BASE_HEIGHT/2.0f);
+             
+             app.draw(gameOverText);
+             app.display();
+             
+             // Wait for input
+             while(app.isOpen()) {
+                 Event e;
+                 while(app.pollEvent(e)) {
+                     if (e.type == Event::Closed) {
+                         app.close();
+                         return;
+                     }
+                     if (e.type == Event::KeyPressed || e.type == Event::MouseButtonPressed) {
+                         return;
+                     }
+                 }
+             }
+             return;
         }
 
         // Win Condition
@@ -497,6 +543,7 @@ void game(RenderWindow &app)
 
         app.draw(text);
         app.draw(targetText);
+        app.draw(movesText);
         app.draw(help);
         app.display();
     }
